@@ -1,0 +1,35 @@
+[project]
+name = "stop-spend"
+version = "0.1.0"
+description = "Small scripts that shut an AWS or GCP service down when its spend reaches a limit."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Drew Schaffner" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+aws = ["boto3>=1.45.5"]
+gcp = [
+    "google-cloud-bigquery>=3.47.2",
+    "google-cloud-billing>=1.21.0",
+]
+
+[tool.pytest.ini_options]
+# The scripts are standalone files, not a package; let tests import them by name.
+pythonpath = ["aws", "gcp"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["templates"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
